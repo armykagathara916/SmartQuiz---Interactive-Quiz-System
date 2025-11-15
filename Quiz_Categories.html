@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Categories</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #e3f2fd, #fce4ec);
+            text-align: center;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            padding: 50px;
+        }
+        .quiz-box {
+            width: 350px;
+            height: 250px;
+            background: linear-gradient(to right, #b3e5fc, #f8bbd0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+        .quiz-box:hover {
+            transform: scale(1.1);
+        }
+    </style>
+    <script>
+        function  navigateToQuizJS()
+        {
+        window.location.href = "JavaScript.html";
+            
+        }
+        function  navigateToQuizPHP()
+        {
+            window.location.href = "Php.html";
+        }
+        function  navigateToQuizPY()
+        {
+            window.location.href = "Python.html";
+        }
+        function  navigateToQuizGK()
+        {
+            window.location.href = "Gk.html";
+        }
+        function  navigateToQuizMATHS()
+        {
+            window.location.href = "Maths.html";
+        }
+
+
+        
+        
+    </script>
+</head>
+<body>
+    <h1>Choose a Quiz Category</h1>
+    <div class="container">
+        <div class="quiz-box" onclick="navigateToQuizJS()">JAVASCRIPT</div>
+        <div class="quiz-box" onclick="navigateToQuizPHP()">PHP</div>
+        <div class="quiz-box" onclick="navigateToQuizPY()">PYTHON</div>
+        <div class="quiz-box" onclick="navigateToQuizGK()">GK</div>
+        <div class="quiz-box" onclick="navigateToQuizMATHS()">MATHS</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #e3f2fd, #fce4ec);
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(to right, #b3e5fc, #f8bbd0);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .header .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: black;
+            cursor: pointer;
+        }
+        .main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 50px 50px;
+            transition: filter 0.3s;
+        }
+        .content {
+            max-width: 50%;
+            
+            animation: slideInLeft 1s ease-in;
+        }
+        @keyframes slideInLeft {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .content h1 {
+            font-size: 48px;
+        }
+        .content p {
+            color: gray;
+        }
+        .btn {
+            background: blue;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 40px;
+            margin-left: 30px;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: darkblue;
+        }
+        .btn.clicked {
+            background: green !important;
+        }
+        .image-section {
+            max-width: 50%;
+        }
+        .image-section img {
+            width: 100%;
+        }
+        /* Login Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: linear-gradient(to right, #b3e5fc, #f8bbd0);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            width: 300px;
+            position: relative;
+            z-index: 1001;
+        }
+        .modal input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .modal button {
+            background: blue;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+        }
+        .modal button:hover {
+            background: darkblue;
+        }
+        .blur {
+            filter: blur(5px);
+        }
+        .show {
+            display: flex !important;
+        }
+        .image-section
+        {
+        
+            width: 100%;
+            height: auto;
+            max-width: 600px;
+            margin: 0 auto;
+            overflow: hidden;
+            overflow-y: auto;
+            overflow-x: auto;
+
+        }
+        /* Welcome Box */
+        .welcome-box {
+            display: none;
+            position: fixed;
+            z-index: 1002;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(to right, #b3e5fc, #f8bbd0);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+    </style>
+    <script>
+        function showLoginModal() {
+            document.getElementById("loginModal").classList.add("show");
+            document.querySelector(".main").classList.add("blur");
+        }
+        function closeLoginModal() {
+            document.getElementById("loginModal").classList.remove("show");
+            document.querySelector(".main").classList.remove("blur");
+        }
+        function loginUser() {
+            var username = document.getElementById("username").value;
+            if (username) {
+                document.getElementById("welcomeMessage").innerText = "Welcome, " + username + "!";
+                document.getElementById("welcomeBox").style.display = "block";
+                closeLoginModal();
+            }
+        }
+        function closeWelcomeBox() {
+            document.getElementById("welcomeBox").style.display = "none";
+        }
+        function changeButtonColor(event) {
+            event.target.classList.add("clicked");
+            window.location.href = "Quiz_Categories.html";
+        }
+    </script>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">QUIZ</div>
+        <div class="nav">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact Us</a>
+            <a onclick="showLoginModal()">Login</a>
+        </div>
+    </div>
+    <div class="main">
+        <div class="content">
+            <h1>Master Quiz</h1>
+            <p>Test your knowledge with fun quizzes that challenge your thinking. Improve your skills with engaging questions and track your progress effortlessly. Compete with others, climb the leaderboard, and make learning exciting!</p>
+            <a href="#" class="btn" onclick="changeButtonColor(event)">Let's Start</a>
+        </div>
+        <!-- <div class="image-section">
+            <img src="./.png" alt="Quiz Illustration" >
+        </div> -->
+    </div>
+    
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <h2>Login</h2>
+            <input type="text" id="username" placeholder="Username" />
+            <input type="password" placeholder="Password" />
+            <button onclick="loginUser()">Login</button>
+        </div>
+    </div> 
+
+    <!-- Welcome Box -->
+     <div id="welcomeBox" class="welcome-box">
+        <h2 id="welcomeMessage"></h2>
+        <button onclick="closeWelcomeBox()">Close</button>
+    </div>
+    
+</body>
+</html>  
+
+
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #e3f2fd, #fce4ec);
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(to right, #b3e5fc, #f8bbd0);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .header .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: darkblue;
+            text-transform: uppercase;
+        }
+        .nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        .nav a:hover {
+            color: darkblue;
+        }
+        .main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 50px 50px;
+            transition: filter 0.3s;
+        }
+        .content {
+            max-width: 50%;
+            animation: slideInLeft 1s ease-in;
+        }
+        @keyframes slideInLeft {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .content h1 {
+            font-size: 48px;
+            color: darkblue;
+        }
+        .content p {
+            color: gray;
+            font-size: 18px;
+        }
+        .btn {
+            background: blue;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 40px;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .btn:hover {
+            background: darkblue;
+            transform: scale(1.1);
+        }
+        .image-section {
+            max-width: 50%;
+            animation: slideInRight 1s ease-in;
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .image-section img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s;
+        }
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            width: 300px;
+            position: relative;
+            z-index: 1001;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        .modal input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .modal button {
+            background: blue;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .modal button:hover {
+            background: darkblue;
+        }
+        .blur {
+            filter: blur(5px);
+        }
+        .show {
+            display: flex !important;
+        }
+        .welcome-box {
+            display: none;
+            position: fixed;
+            z-index: 1002;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            animation: fadeIn 0.5s;
+        }
+    </style>
+    <script>
+        function showLoginModal() {
+            document.getElementById("loginModal").classList.add("show");
+            document.querySelector(".main").classList.add("blur");
+        }
+        function closeLoginModal() {
+            document.getElementById("loginModal").classList.remove("show");
+            document.querySelector(".main").classList.remove("blur");
+        }
+        function loginUser() {
+            var username = document.getElementById("username").value;
+            if (username) {
+                document.getElementById("welcomeMessage").innerText = "Welcome, " + username + "!";
+                document.getElementById("welcomeBox").style.display = "block";
+                closeLoginModal();
+            }
+        }
+        function closeWelcomeBox() {
+            document.getElementById("welcomeBox").style.display = "none";
+        }
+        function changeButtonColor(event) {
+            event.target.classList.add("clicked");
+            window.location.href = "categories.html";
+        }
+    </script>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Master Quiz</div>
+        <div class="nav">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact Us</a>
+            <a onclick="showLoginModal()">Login</a>
+        </div>
+    </div>
+    <div class="main">
+        <div class="content">
+            <h1>Master Quiz</h1>
+            <p>Test your knowledge with fun quizzes that challenge your thinking. Improve your skills and make learning exciting!</p>
+            <a href="#" class="btn" onclick="changeButtonColor(event)">Let's Start</a>
+        </div>
+        <div class="image-section">
+            <img src="quiz-illustration.png" alt="Quiz Illustration">
+        </div>
+    </div>
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <h2>Login</h2>
+            <input type="text" id="username" placeholder="Username" />
+            <input type="password" placeholder="Password" />
+            <button onclick="loginUser()">Login</button>
+        </div>
+    </div>
+    <div id="welcomeBox" class="welcome-box">
+        <h2 id="welcomeMessage"></h2>
+        <button onclick="closeWelcomeBox()">Close</button>
+    </div>
+</body>
+</html>
+ -->

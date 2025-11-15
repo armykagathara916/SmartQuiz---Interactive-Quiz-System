@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Knowledge Quiz</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #f8c291, #6a89cc);
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .quiz-container {
+            width: 90%;
+            max-width: 600px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        .question {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .option {
+            padding: 15px;
+            background: #6a89cc;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background 0.3s ease, transform 0.2s;
+        }
+        .option:hover {
+            background: #4a69bd;
+            transform: scale(1.05);
+        }
+        .result, .score, .timer {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 20px;
+            color: #333;
+        }
+        .navigation {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .nav-btn {
+            padding: 10px 20px;
+            font-size: 18px;
+            background: #e58e26;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .nav-btn:hover {
+            background: #fa983a;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h1>PHP Quiz</h1>
+        <div class="question"></div>
+        <div class="options"></div>
+        <div id="result" class="result"></div>
+        <div id="score" class="score">Score: 0</div>
+        <div id="timer" class="timer">Time Left: 10s</div>
+        <div class="navigation">
+            <button id="next-btn" class="nav-btn">Next</button>
+            <button id="retry-btn" class="nav-btn" style="display:none;">Retry</button>
+        </div>
+    </div>
+
+    <script>
+        $(function () {
+            let currentQuestionIndex = 0, score = 0, timer, answered = false;
+            const questions = [
+            { question: "1. Who is the creator of PHP?", options: ["Rasmus Lerdorf", "Guido van Rossum", "James Gosling", "Dennis Ritchie"], answer: 0 },
+{ question: "2. What does PHP stand for?", options: ["Personal Home Page", "Private Hypertext Processor", "PHP: Hypertext Preprocessor", "Public Hosting Protocol"], answer: 2 },
+{ question: "3. Which symbol is used to denote variables in PHP?", options: ["@", "$", "#", "&"], answer: 1 },
+{ question: "4. Which function is used to output text in PHP?", options: ["echo", "print", "display", "Both echo and print"], answer: 3 },
+{ question: "5. What is the default file extension for PHP files?", options: [".php", ".html", ".py", ".js"], answer: 0 },
+{ question: "6. Which superglobal variable is used to collect form data in PHP?", options: ["$_REQUEST", "$_GET", "$_POST", "All of the above"], answer: 3 },
+{ question: "7. Which of the following is NOT a PHP data type?",options: ["Integer", "Float", "Character", "Array"],answer: 2 },
+{ question: "8. What will `strlen('PHP')` return?", options: ["1", "2", "3", "4"], answer: 2 },
+{ question: "9. Which function is used to connect to a MySQL database in PHP?", options: ["mysql_connect()", "mysqli_connect()", "connect_db()", "db_connect()"], answer: 1 },
+{ question: "10. How do you end a PHP statement?", options: [".", ";", ":", "!"], answer: 1 }
+           ];
+            
+            function startTimer() {
+                let timeLeft = 20;
+                $("#timer").show().text(`Time Left: ${timeLeft}s`);
+                timer = setInterval(() => {
+                    timeLeft--;
+                    $("#timer").text(`Time Left: ${timeLeft}s`);
+                    if (timeLeft <= 0) {
+                        clearInterval(timer);
+                        nextQuestion();
+                    }
+                }, 1000);
+            }
+            
+            function showQuestion(index) {
+                clearInterval(timer);
+                if (index < questions.length) {
+                    let q = questions[index];
+                    $(".question").html(`<h2>${q.question}</h2>`);
+                    $(".options").html(q.options.map((opt, i) => `<button class="option" data-index="${i}">${opt}</button>`).join(''));
+                    answered = false;
+                    startTimer();
+                } else {
+                    $(".question").html("<h2>Quiz Completed!</h2>");
+                    $(".options").empty();
+                    $("#retry-btn").show();
+                    $("#score").text(`Final Score: ${score}`);
+                    $("#timer, #next-btn").hide();
+                }
+            }
+            
+            $(document).on("click", ".option", function () {
+                if (answered) return;
+                let selected = $(this).data("index"), correct = questions[currentQuestionIndex].answer;
+                $(this).css("background", selected === correct ? "green" : "red");
+                $(".option").eq(correct).css("background", "green");
+                if (selected === correct) score++;
+                $("#score").text(`Score: ${score}`);
+                answered = true;
+            });
+            
+            $("#next-btn").click(() => showQuestion(++currentQuestionIndex));
+            $("#retry-btn").click(() => location.reload());
+            
+            showQuestion(currentQuestionIndex);
+        });
+    </script>
+</body>
+</html>
